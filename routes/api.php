@@ -4,6 +4,7 @@ use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\SyncController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -22,6 +23,10 @@ Route::prefix('v1')->group(function () {
 
         Route::get('assets', [AssetController::class, 'index']);
         Route::get('assets/{asset:uuid}', [AssetController::class, 'show']);
+
+        // Sync engine visibility (Phase 2)
+        Route::get('sync/sequences', [SyncController::class, 'sequences']);
+        Route::get('sync/logs', [SyncController::class, 'logs']);
 
         // GIS (Phase 4 fills these in; stub for now)
         Route::get('map/assets', [MapController::class, 'assets']);
