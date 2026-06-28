@@ -4,6 +4,7 @@ use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\ParcelController;
 use App\Http\Controllers\SyncController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,7 +29,13 @@ Route::prefix('v1')->group(function () {
         Route::get('sync/sequences', [SyncController::class, 'sequences']);
         Route::get('sync/logs', [SyncController::class, 'logs']);
 
-        // GIS (Phase 4 fills these in; stub for now)
+        // GIS (Phase 4)
+        Route::get('parcels', [ParcelController::class, 'index']);
+        Route::post('parcels/upload', [ParcelController::class, 'upload']);
+        Route::get('assets/{asset:uuid}/parcels', [AssetController::class, 'parcels']);
+        Route::put('assets/{asset:uuid}/parcels', [AssetController::class, 'setParcels']);
+        Route::get('assets/{asset:uuid}/overlaps', [MapController::class, 'overlaps']);
         Route::get('map/assets', [MapController::class, 'assets']);
+        Route::get('map/at', [MapController::class, 'at']);
     });
 });

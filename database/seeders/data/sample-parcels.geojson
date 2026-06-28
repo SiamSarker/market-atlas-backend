@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "ref": "TEN-001", "holder": "Alpha Holdings" },
+      "geometry": { "type": "Polygon", "coordinates": [[[144.90,-37.82],[144.95,-37.82],[144.95,-37.78],[144.90,-37.78],[144.90,-37.82]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ref": "TEN-002", "holder": "Alpha Holdings" },
+      "geometry": { "type": "Polygon", "coordinates": [[[144.93,-37.81],[144.98,-37.81],[144.98,-37.77],[144.93,-37.77],[144.93,-37.81]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "TENEMENT_LABEL": "TEN-003", "OWNER": "Beta Pty" },
+      "geometry": { "type": "Polygon", "coordinates": [[[145.05,-37.85],[145.10,-37.85],[145.10,-37.81],[145.05,-37.81],[145.05,-37.85]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "TENEMENT_LABEL": "TEN-004", "OWNER": "Beta Pty" },
+      "geometry": { "type": "Polygon", "coordinates": [[[145.08,-37.83],[145.13,-37.83],[145.13,-37.79],[145.08,-37.79],[145.08,-37.83]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "title": "TEN-005", "own_name": "Gamma Ltd" },
+      "geometry": { "type": "Polygon", "coordinates": [[[144.80,-37.70],[144.85,-37.70],[144.85,-37.66],[144.80,-37.66],[144.80,-37.70]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "title": "TEN-006", "own_name": "Gamma Ltd" },
+      "geometry": { "type": "Polygon", "coordinates": [[[144.83,-37.68],[144.88,-37.68],[144.88,-37.64],[144.83,-37.64],[144.83,-37.68]]] }
+    }
+  ]
+}

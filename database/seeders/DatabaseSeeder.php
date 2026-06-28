@@ -49,5 +49,8 @@ class DatabaseSeeder extends Seeder
                 );
             }
         }
+
+        // GIS demo parcels + dissolved asset extents (Phase 4).
+        $this->call(GisDemoSeeder::class);
     }
 }

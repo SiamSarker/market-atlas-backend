@@ -45,7 +45,23 @@ Requires a MySQL 8 / MariaDB 10.4+ server (the GIS module uses native `GEOMETRY`
 | GET | `/api/v1/assets` / `/assets/{uuid}` | ✓ | |
 | GET | `/api/v1/sync/sequences` | ✓ | recent sync runs (status / idempotency / failures) |
 | GET | `/api/v1/sync/logs` | ✓ | provider call audit trail |
-| GET | `/api/v1/map/assets` | ✓ | GeoJSON (empty stub until Phase 4) |
+| GET | `/api/v1/parcels` | ✓ | parcels as GeoJSON |
+| POST | `/api/v1/parcels/upload` | ✓ | upload GeoJSON / KML / KMZ / SHP → parcels |
+| GET / PUT | `/api/v1/assets/{uuid}/parcels` | ✓ | view / set linked parcels (PUT triggers ST_Union dissolve) |
+| GET | `/api/v1/assets/{uuid}/overlaps` | ✓ | assets that geometrically overlap (ST_Overlaps) |
+| GET | `/api/v1/map/assets?bbox=…` | ✓ | asset extents intersecting the viewport (GeoJSON) |
+| GET | `/api/v1/map/at?lat=&lng=` | ✓ | asset(s) at a clicked point (ST_Contains) |
+
+## GIS subsystem (Phase 4)
+Upload boundary files → store polygons → dissolve per asset → query spatially:
+- **Ingest:** GeoJSON parsed directly; **KML / KMZ / Shapefile(zip) via `ogr2ogr` (GDAL)** when
+  installed. Per-source attribute schemas resolved to a common `{ref, label}` from candidate keys.
+- **Store:** MySQL/MariaDB `GEOMETRY` (SRID 4326) with a spatial index.
+- **Dissolve:** linking parcels to an asset recomputes its extent via **`ST_Union`, precomputed on
+  save** (nested fold, since `ST_Union` is binary).
+- **Query:** viewport `ST_Intersects`, click-to-identify `ST_Contains` (returns all assets at a
+  point), and `ST_Overlaps` between assets.
+- Demo data: `database/seeders/data/sample-parcels.geojson` (also a valid upload fixture).
 
 ## Sync engine (Phase 2)
 Idempotent, sequenced, audited market-data sync. Metric-per-command, each advancing independently:
@@ -70,5 +86,5 @@ deterministic synthetic generator, no keys/network).
   commands, sequence/idempotency guard, request/response audit log, rolling-window RVol.
 - **Phase 3 — config-driven board (deferred, low priority):** server-declared columns + sort/filter
   list API. Out of the lean MVP; documented for completeness.
-- **Phase 4 — GIS (next):** KML/KMZ/Shapefile/GeoJSON upload → ogr2ogr → MySQL `GEOMETRY`, `ST_Union`
+- **Phase 4 — GIS (done):** GeoJSON/KML/KMZ/Shapefile upload → ogr2ogr → MySQL `GEOMETRY`, `ST_Union`
   polygon dissolve on save, spatial queries (`ST_Contains` / `ST_Intersects` / `ST_Overlaps`).
