@@ -1,0 +1,29 @@
+<?php
+
+use App\Http\Controllers\AssetController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\MapController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+    // Public
+    Route::post('auth/login', [AuthController::class, 'login']);
+    Route::get('health', fn () => ['status' => 'ok']);
+
+    // Authenticated (Sanctum bearer token)
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('auth/me', [AuthController::class, 'me']);
+        Route::post('auth/logout', [AuthController::class, 'logout']);
+
+        Route::get('companies', [CompanyController::class, 'index']);
+        Route::get('companies/{company:uuid}', [CompanyController::class, 'show']);
+        Route::get('companies/{company:uuid}/assets', [AssetController::class, 'forCompany']);
+
+        Route::get('assets', [AssetController::class, 'index']);
+        Route::get('assets/{asset:uuid}', [AssetController::class, 'show']);
+
+        // GIS (Phase 4 fills these in; stub for now)
+        Route::get('map/assets', [MapController::class, 'assets']);
+    });
+});
