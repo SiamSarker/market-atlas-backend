@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\ParcelController;
@@ -24,6 +25,10 @@ Route::prefix('v1')->group(function () {
 
         Route::get('assets', [AssetController::class, 'index']);
         Route::get('assets/{asset:uuid}', [AssetController::class, 'show']);
+
+        // Config-driven board (Phase 3)
+        Route::get('board/{view}/columns', [BoardController::class, 'columns']);
+        Route::post('board/{view}/list', [BoardController::class, 'list']);
 
         // Sync engine visibility (Phase 2)
         Route::get('sync/sequences', [SyncController::class, 'sequences']);

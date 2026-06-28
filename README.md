@@ -43,6 +43,8 @@ Requires a MySQL 8 / MariaDB 10.4+ server (the GIS module uses native `GEOMETRY`
 | GET | `/api/v1/companies/{uuid}` | ✓ | with assets |
 | GET | `/api/v1/companies/{uuid}/assets` | ✓ | |
 | GET | `/api/v1/assets` / `/assets/{uuid}` | ✓ | |
+| GET | `/api/v1/board/{view}/columns` | ✓ | server-declared columns for a view (companies/assets) |
+| POST | `/api/v1/board/{view}/list` | ✓ | paginated rows with a dynamic sort/filter payload |
 | GET | `/api/v1/sync/sequences` | ✓ | recent sync runs (status / idempotency / failures) |
 | GET | `/api/v1/sync/logs` | ✓ | provider call audit trail |
 | GET | `/api/v1/parcels` | ✓ | parcels as GeoJSON |
@@ -84,7 +86,14 @@ deterministic synthetic generator, no keys/network).
 - **Phase 0 — scaffold (done):** Sanctum token auth, companies/assets domain, seeders, map stub.
 - **Phase 2 — sync engine (done):** `MarketDataProvider` + synthetic generator, per-metric scheduled
   commands, sequence/idempotency guard, request/response audit log, rolling-window RVol.
-- **Phase 3 — config-driven board (deferred, low priority):** server-declared columns + sort/filter
-  list API. Out of the lean MVP; documented for completeness.
+- **Phase 3 — config-driven board (done):** `board_columns` declares per-view columns; list endpoint
+  takes a dynamic sort/filter payload and rejects sort/filter on non-configured columns.
 - **Phase 4 — GIS (done):** GeoJSON/KML/KMZ/Shapefile upload → ogr2ogr → MySQL `GEOMETRY`, `ST_Union`
   polygon dissolve on save, spatial queries (`ST_Contains` / `ST_Intersects` / `ST_Overlaps`).
+
+## Config-driven board (Phase 3)
+Columns are **data, not code** (`board_columns` table, seeded per view). The frontend renders
+whatever `GET /board/{view}/columns` declares; `POST /board/{view}/list` accepts a per-field payload
+`{ "<key>": { "sort": "asc|desc", "contains": "…", "min": n, "max": n } }`. The engine
+(`app/Board/BoardQuery.php`) maps keys → whitelisted SQL sources and **422s any sort/filter on a
+column not configured as such** — so the config governs the API surface.
